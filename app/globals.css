@@ -1,26 +1,78 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  /* Surfaces */
+  --color-bg-primary: #0B0E11;
+  --color-bg-elevated: #12151A;
+
+  /* Text */
+  --color-text-primary: #F2F4F6;
+  --color-text-muted: #8A9199;
+  --color-text-dim: #5B6169;
+
+  /* Glass fills + borders (rgba — token holds the value, not a separate opacity util) */
+  --color-glass-fill: rgba(18, 21, 26, 0.6);
+  --color-glass-fill-soft: rgba(18, 21, 26, 0.4);
+  --color-glass-border: rgba(255, 255, 255, 0.10);
+  --color-hairline: rgba(255, 255, 255, 0.07);
+
+  /* Accents */
+  --color-accent-glass: #5EC8D8;
+  --color-accent-risk: #E8A33D;
+  --color-accent-positive: #4FB77D;
+  --color-accent-fill: #5EC8D8;
+
+  /* Fonts */
+  --font-display: var(--font-fraunces);
+  --font-body: var(--font-inter);
+  --font-mono: var(--font-plex-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.dark {
+  --color-bg-primary: #0B0E11;
+  --color-bg-elevated: #12151A;
+
+  --color-text-primary: #F2F4F6;
+  --color-text-muted: #8A9199;
+  --color-text-dim: #5B6169;
+
+  --color-glass-fill: rgba(18, 21, 26, 0.6);
+  --color-glass-fill-soft: rgba(18, 21, 26, 0.4);
+  --color-glass-border: rgba(255, 255, 255, 0.10);
+  --color-hairline: rgba(255, 255, 255, 0.07);
+
+  --color-accent-glass: #5EC8D8;
+  --color-accent-risk: #E8A33D;
+  --color-accent-positive: #4FB77D;
+}
+
+.light {
+  --color-bg-primary: #F6F3EF;
+  --color-bg-elevated: #FFFFFF;
+
+  --color-text-primary: #12151A;
+  --color-text-muted: #6B7278;
+  --color-text-dim: #9AA0A6;
+
+  --color-glass-fill: rgba(255, 255, 255, 0.65);
+  --color-glass-fill-soft: rgba(255, 255, 255, 0.45);
+  --color-glass-border: rgba(15, 23, 28, 0.08);
+  --color-hairline: rgba(15, 23, 28, 0.07);
+
+  --color-accent-glass: #1D7A8C;
+  --color-accent-risk: #B9761A;
+  --color-accent-positive: #2C8F5C;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-body), sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
+.bg-noise {
+  background-image: url('data:image/svg+xml;utf8,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.85%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22 opacity=%220.03%22/%3E%3C/svg%3E');
+  pointer-events: none;
+}
+
