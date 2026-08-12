@@ -1,0 +1,24 @@
+language: en-US
+reviews:
+  profile: chill
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  path_instructions:
+    - path: "supabase/migrations/**/*.sql"
+      instructions: >
+        Flag any table missing Row Level Security (RLS), any policy using
+        USING (true) or WITH CHECK (true) without justification, and any
+        missing foreign key constraints.
+    - path: "app/**/*.{ts,tsx}"
+      instructions: >
+        This is a Next.js App Router project. Flag any Server Action missing
+        input validation, any client component that could be a server
+        component, and any Supabase client created without following the
+        three-client pattern (browser/server/middleware).
+  path_filters:
+    - "!**/*.lock"
+    - "!**/node_modules/**"
+    - "!**/.next/**"
+chat:
+  auto_reply: true
