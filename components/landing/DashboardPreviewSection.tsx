@@ -20,8 +20,8 @@ export function DashboardPreviewSection() {
     const mouseXSpring = useSpring(x, { stiffness: 150, damping: 20 });
     const mouseYSpring = useSpring(yRotation, { stiffness: 150, damping: 20 });
     
-    const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["5deg", "-5deg"]);
-    const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-5deg", "5deg"]);
+    const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["3deg", "-3deg"]);
+    const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-3deg", "3deg"]);
 
     const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
         const rect = e.currentTarget.getBoundingClientRect();
@@ -41,7 +41,7 @@ export function DashboardPreviewSection() {
     };
 
     return (
-        <section ref={sectionRef} className="relative py-32 bg-[#050709] overflow-hidden -mt-20 perspective-[2000px]">
+        <section id="features" ref={sectionRef} className="relative py-32 bg-[#050709] overflow-hidden -mt-20 perspective-[2000px]">
             <div className="container mx-auto px-6">
                 <motion.div
                     style={{ y, opacity, rotateX, rotateY }}
@@ -51,22 +51,59 @@ export function DashboardPreviewSection() {
                 >
                     <div className="absolute inset-0 bg-[#3fd6e0]/10 blur-[120px] rounded-full mix-blend-screen" />
                     
+                    {/* Main Dashboard Screenshot */}
                     <div className="relative rounded-2xl border border-[#f4f7f9]/[0.08] bg-[#0d1117] overflow-hidden shadow-[0_30px_100px_-20px_rgba(0,0,0,1)] ring-1 ring-white/5">
                         <div className="h-10 bg-[#0a0c10] border-b border-[#f4f7f9]/[0.05] flex items-center px-5 gap-2.5">
                             <div className="w-3 h-3 rounded-full bg-[#f4f7f9]/20 hover:bg-[#ff5f56] transition-colors" />
                             <div className="w-3 h-3 rounded-full bg-[#f4f7f9]/20 hover:bg-[#ffbd2e] transition-colors" />
                             <div className="w-3 h-3 rounded-full bg-[#f4f7f9]/20 hover:bg-[#27c93f] transition-colors" />
+                            <span className="ml-4 text-xs text-[#f4f7f9]/30 font-mono">kovane — Account Hub</span>
                         </div>
                         <div className="relative w-full overflow-hidden">
                             {/* Inner glass highlight */}
                             <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent z-10" />
                             <img
-                                src="/dashboard.png"
-                                alt="Kovane Dashboard Preview"
-                                className="w-full h-auto object-cover opacity-95"
+                                src="/dashboard-overview.png"
+                                alt="Kovane Dashboard — TDS Score, Weekly Stats, Rule Breach Alerts"
+                                className="w-full h-auto object-cover"
                             />
                         </div>
                     </div>
+
+                    {/* Equity Chart Screenshot */}
+                    <motion.div 
+                        initial={{ opacity: 0, y: 40 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, margin: "-50px" }}
+                        transition={{ duration: 0.8, delay: 0.3 }}
+                        className="relative mt-8 rounded-2xl border border-[#f4f7f9]/[0.08] bg-[#0d1117] overflow-hidden shadow-[0_30px_100px_-20px_rgba(0,0,0,1)] ring-1 ring-white/5"
+                    >
+                        <div className="h-10 bg-[#0a0c10] border-b border-[#f4f7f9]/[0.05] flex items-center px-5 gap-2.5">
+                            <div className="w-3 h-3 rounded-full bg-[#f4f7f9]/20 hover:bg-[#ff5f56] transition-colors" />
+                            <div className="w-3 h-3 rounded-full bg-[#f4f7f9]/20 hover:bg-[#ffbd2e] transition-colors" />
+                            <div className="w-3 h-3 rounded-full bg-[#f4f7f9]/20 hover:bg-[#27c93f] transition-colors" />
+                            <span className="ml-4 text-xs text-[#f4f7f9]/30 font-mono">kovane — Multi-Account Equity</span>
+                        </div>
+                        <div className="relative w-full overflow-hidden">
+                            <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent z-10" />
+                            <img
+                                src="/dashboard-chart.png"
+                                alt="Kovane Multi-Account Equity Chart — FTMO, GFT, Funding Pips, The5ers, MyForexFunds"
+                                className="w-full h-auto object-cover"
+                            />
+                        </div>
+                    </motion.div>
+
+                    {/* Caption */}
+                    <motion.p
+                        initial={{ opacity: 0 }}
+                        whileInView={{ opacity: 1 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 1, delay: 0.6 }}
+                        className="text-center text-[#f4f7f9]/30 text-sm mt-8 tracking-wide"
+                    >
+                        Real data. Every account. Zero manual entry.
+                    </motion.p>
                 </motion.div>
             </div>
         </section>

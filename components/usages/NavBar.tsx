@@ -1,6 +1,6 @@
 'use client'
 import React, { useState, useEffect } from 'react'
-import {LiquidGlass} from  "@/components/GlassPanel";
+import {LiquidSurface} from  "@/components/usages/GlassPanel";
 import { NAV } from "@/lib/constants";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
@@ -60,10 +60,9 @@ const NavBar = () => {
                     isOpen ? "translate-x-0" : "-translate-x-full"
                 }`}
             >
-                <LiquidGlass
-                    className="h-full w-full p-6 flex flex-col justify-between border-r border-[#1E2126] bg-[#0A0B0D]/95"
+                <LiquidSurface
+                    className="h-full w-full p-6 flex flex-col justify-between border-r border-[#1E2126] bg-[#0A0B0D]/95 border-be-transparent"
                     radius={12}
-                    blur={20}
                 >
                     <div>
                         <div className="flex items-center justify-between mb-10">
@@ -106,7 +105,7 @@ const NavBar = () => {
                             })}
                         </ul>
                     </div>
-                </LiquidGlass>
+                </LiquidSurface>
             </div>
         </>
     );

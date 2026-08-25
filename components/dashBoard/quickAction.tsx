@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function QuickActions() {
     return (
         <div className="h-full flex flex-col justify-center space-y-3">
@@ -11,7 +13,12 @@ export default function QuickActions() {
                 Import CSV
             </button>
             <button className="w-full rounded-lg border border-glass-border py-3 text-text-primary">
-                Connect account
+
+
+                <Link
+                    href="/Accounts/Account_Entry">
+                    Connect account
+                </Link>
             </button>
         </div>
     );

@@ -1,4 +1,4 @@
-import {GlassPanel} from "@/components/GlassPanel";
+import {GlassPanel} from "@/components/usages/GlassPanel";
 
 interface AlertBannerProps { label: string; message: string; cta: string; }
 

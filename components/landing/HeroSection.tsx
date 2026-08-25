@@ -2,6 +2,7 @@
 
 import React, { useState, useRef } from "react";
 import { motion } from "framer-motion";
+import Link from "next/link";
 
 // Magnetic Button Component
 const MagneticButton = ({ children, className }: { children: React.ReactNode, className?: string }) => {
@@ -45,7 +46,7 @@ export function HeroSection() {
     return (
         <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden pt-20 pb-32">
             {/* Global Noise Overlay for premium matte feel */}
-            <div className="bg-noise absolute inset-0 z-50 pointer-events-none" />
+            <div className="bg-noise absolute inset-0 z-0 pointer-events-none" />
 
             {/* Ambient background glow */}
             <motion.div
@@ -101,9 +102,11 @@ export function HeroSection() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 1, delay: 1, ease: [0.16, 1, 0.3, 1] }}
                 >
-                    <MagneticButton>
-                        Become a Founding Member — $28/mo
-                    </MagneticButton>
+                    <Link href="/sign-in">
+                        <MagneticButton>
+                            Become a Founding Member — $28/mo
+                        </MagneticButton>
+                    </Link>
                 </motion.div>
                 
                 <motion.div

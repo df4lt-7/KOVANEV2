@@ -1,12 +1,12 @@
 "use client";
 
 import { useMemo } from "react";
-import { GlassPanel } from "@/components/GlassPanel";
+import { GlassPanel } from "@/components/usages/GlassPanel";
 
 interface Series {
     id: string;
-    label: string;
-    color: string;
+    name: string;
+    color?: string;
     data: number[];
 }
 
@@ -16,10 +16,15 @@ interface MultiEquityChartProps {
     series: Series[];
     width?: number;
     height?: number;
-    yAxisFormat?: YAxisFormat; // instead of a function
-    xAxisLabels?: string[]; // instead of a function — precomputed labels, indexed same as data
+    yAxisFormat?: YAxisFormat;
+    xAxisLabels?: string[];
     xTickCount?: number;
     yTickCount?: number;
+}
+
+function getAccountColor(index: number, total: number): string {
+    const hue = (index * (360 / Math.max(total, 1)) + 200) % 360;
+    return `hsl(${hue}, 80%, 60%)`;
 }
 
 function formatY(value: number, format: YAxisFormat): string {
@@ -50,7 +55,11 @@ export default function MultiEquityChart({
     const padTop = 20;
     const padBottom = 30;
 
-    const { linePaths, yTicks, xTicks, maxLen } = useMemo(() => {
+    const { linePaths, yTicks, xTicks } = useMemo(() => {
+        if (!series || series.length === 0) {
+            return { linePaths: [], yTicks: [], xTicks: [] };
+        }
+
         const allValues = series.flatMap((s) => s.data);
         const rawMin = Math.min(...allValues);
         const rawMax = Math.max(...allValues);
@@ -63,21 +72,11 @@ export default function MultiEquityChart({
         const plotW = width - padLeft - padRight;
         const plotH = height - padTop - padBottom;
 
-        const DEFAULT_COLORS = [
-            // create a color generator
-            "#3B82F6",
-            "#EF4444",
-            "#22C55E",
-            "#F59E0B",
-            "#A855F7",
-            "#14B8A6",
-            "#EC4899",
-        ];
-
         const linePaths = series.map((s, si) => {
+            const color = s.color || getAccountColor(si, series.length);
             const d = s.data
                 .map((v, i) => {
-                    const x = padLeft + (i / (maxLen - 1)) * plotW;
+                    const x = padLeft + (i / Math.max(maxLen - 1, 1)) * plotW;
                     const y = padTop + (1 - (v - minY) / range) * plotH;
                     return `${i === 0 ? "M" : "L"} ${x.toFixed(2)} ${y.toFixed(2)}`;
                 })
@@ -85,8 +84,8 @@ export default function MultiEquityChart({
             return {
                 id: s.id,
                 d,
-                color: s.color || DEFAULT_COLORS[si % DEFAULT_COLORS.length],
-                label: s.label,
+                color,
+                name: s.name,
             };
         });
 
@@ -98,16 +97,45 @@ export default function MultiEquityChart({
 
         const xTicks = Array.from({ length: xTickCount }, (_, i) => {
             const index = Math.round((i / (xTickCount - 1)) * (maxLen - 1));
-            const x = padLeft + (index / (maxLen - 1)) * plotW;
+            const x = padLeft + (index / Math.max(maxLen - 1, 1)) * plotW;
             const label = xAxisLabels?.[index] ?? `${index}`;
             return { index, x, label };
         });
 
-        return { linePaths, yTicks, xTicks, maxLen };
+        return { linePaths, yTicks, xTicks };
     }, [series, width, height, yTickCount, xTickCount, xAxisLabels]);
 
     return (
-        <GlassPanel className="border-glass-border bg-bg-elevated p-6">
+        <div>
+            <style jsx>{`
+                @keyframes drawLine {
+                    from {
+                        stroke-dashoffset: 2000;
+                    }
+                    to {
+                        stroke-dashoffset: 0;
+                    }
+                }
+                @keyframes fadeIn {
+                    from {
+                        opacity: 0;
+                        transform: translateY(4px);
+                    }
+                    to {
+                        opacity: 1;
+                        transform: translateY(0);
+                    }
+                }
+                .animate-chart-line {
+                    stroke-dasharray: 2000;
+                    stroke-dashoffset: 2000;
+                    animation: drawLine 1.2s ease-out forwards;
+                }
+                .animate-fade-in {
+                    animation: fadeIn 0.4s ease-out forwards;
+                }
+            `}</style>
+
             <div className="relative w-full" style={{ aspectRatio: `${width} / ${height}` }}>
                 <svg
                     viewBox={`0 0 ${width} ${height}`}
@@ -153,7 +181,7 @@ export default function MultiEquityChart({
                         </text>
                     ))}
 
-                    {linePaths.map((line) => (
+                    {linePaths.map((line, idx) => (
                         <path
                             key={line.id}
                             d={line.d}
@@ -163,24 +191,33 @@ export default function MultiEquityChart({
                             strokeLinecap="round"
                             strokeLinejoin="round"
                             opacity={0.9}
+                            className="animate-chart-line"
+                            style={{ animationDelay: `${idx * 150}ms` }}
                         />
                     ))}
                 </svg>
             </div>
 
-            {series.length > 1 && (
-                <div className="flex flex-wrap gap-4 mt-4">
-                    {linePaths.map((line) => (
-                        <div key={line.id} className="flex items-center gap-2">
+            {/* Animated Bottom Legend */}
+            {linePaths.length > 0 && (
+                <div className="flex flex-wrap items-center gap-4 mt-4 pt-2 border-t border-white/5">
+                    {linePaths.map((line, idx) => (
+                        <div
+                            key={line.id}
+                            className="flex items-center gap-2 animate-fade-in"
+                            style={{ animationDelay: `${idx * 100 + 400}ms` }}
+                        >
                             <span
-                                className="w-2.5 h-2.5 rounded-sm"
+                                className="w-3 h-3 rounded-full shrink-0 transition-transform hover:scale-125"
                                 style={{ backgroundColor: line.color }}
-                            /><p>{}</p>
-                            <span className="text-text-dim font-mono text-xs">{line.label}</span>
+                            />
+                            <span className="text-text-dim font-mono text-xs font-medium">
+                                {line.name}
+                            </span>
                         </div>
                     ))}
                 </div>
             )}
-        </GlassPanel>
+        </div>
     );
 }
