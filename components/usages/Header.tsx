@@ -1,6 +1,6 @@
 import React from 'react'
-import NavBar from "@/components/NavBar";
-import {GlassPanel, LiquidGlass} from "@/components/GlassPanel";
+import NavBar from "@/components/usages/NavBar";
+import {GlassPanel, LiquidSurface} from "@/components/usages/GlassPanel";
 
 const Header = () => {
     return (

@@ -1,4 +1,4 @@
-import {GlassPanel} from "@/components/GlassPanel";
+import {GlassPanel} from "@/components/usages/GlassPanel";
 
 interface WeeklyStats {
     label: string;
@@ -27,7 +27,7 @@ const getValueColor = (label: string, value: string): string => {
 
     return numericValue < 0 ? "text-red-500/10" : "text-white";
 };
-const rule =(label:String,value :number) => {
+const rule =(label:string,value :number) => {
 
 
 
@@ -38,7 +38,7 @@ export default function WeeklyStatsCard({
                                             stats,
                                         }: WeeklyStatsCardProps) {
     return (
-        <GlassPanel className="border-glass-border bg-bg-elevated p-6">
+        <div className="p-6">
             <p className="text-xs font-display tracking-[0.15em] text-white/40 uppercase mb-5">
                 {title}
             </p>
@@ -57,6 +57,6 @@ export default function WeeklyStatsCard({
                     </div>
                 ))}
             </div>
-        </GlassPanel>
+        </div>
     );
 }

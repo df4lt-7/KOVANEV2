@@ -2,6 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
+import Link from "next/link";
 
 export function PricingSection() {
     return (
@@ -24,7 +25,7 @@ export function PricingSection() {
                         Join now, and your price will never increase when the rest of the platform launches.
                     </p>
                     
-                    <div className="bg-[#0d1117]/80 backdrop-blur-md border border-[#f4f7f9]/[0.12] p-12 max-w-lg mx-auto shadow-2xl relative group mb-8">
+                    <div className="bg-[#0d1117]/80 backdrop-blur-md border border-[#f4f7f9]/[0.12] rounded-2xl p-12 max-w-lg mx-auto shadow-2xl relative group mb-8">
                         <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#3fd6e0]/50 to-transparent opacity-50" />
                         
                         <div className="text-sm text-[#3fd6e0] tracking-wider uppercase mb-6 font-semibold">
@@ -34,7 +35,7 @@ export function PricingSection() {
                         <div className="flex items-center justify-center gap-2 mb-6">
                             <span className="text-[#f4f7f9] text-6xl font-bold tracking-[-0.04em]">$28</span>
                             <span className="text-[#f4f7f9]/60 text-xl self-end mb-2">/mo</span>
-                            <span className='text-text-muted text-xs'> this last for only the first 100 uses</span>
+                            <span className='text-text-muted text-xs'>Locked for the first 100 members</span>
                         </div>
                         
                         <ul className="text-left space-y-4 mb-10 text-[#f4f7f9]/80 border-t border-b border-[#f4f7f9]/[0.05] py-6">
@@ -52,9 +53,9 @@ export function PricingSection() {
                             </li>
                         </ul>
                         
-                        <button className="w-full relative px-8 py-4 bg-[#f4f7f9] hover:bg-white text-[#050709] font-semibold transition-colors mb-4">
+                        <Link href="/sign-in" className="block w-full relative px-8 py-4 bg-[#f4f7f9] hover:bg-white text-[#050709] font-semibold transition-colors mb-4 text-center">
                             Claim Founding Price
-                        </button>
+                        </Link>
 
                         <p className="text-xs text-[#f4f7f9]/40 uppercase tracking-wide">
                             Cancel Anytime. No Contracts. No Lock-in.

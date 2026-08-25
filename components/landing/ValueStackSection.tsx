@@ -1,25 +1,29 @@
 "use client";
 
-import React, { useRef, useState } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { CheckCircle2 } from "lucide-react";
+import React, { useRef } from "react";
+import { motion, useMotionValue, useTransform } from "framer-motion";
+import { Layers, ShieldAlert, BookOpen, TrendingUp } from "lucide-react";
 
 const deliverables = [
     {
         title: "Multi-Account Tracking",
         description: "Every prop-firm account in one view. No tabbing between five dashboards.",
+        icon: Layers,
     },
     {
         title: "Real-Time Rule-Breach Monitoring",
         description: "Live tracking against drawdown thresholds. Flags breaches the moment they happen.",
+        icon: ShieldAlert,
     },
     {
         title: "Automated Trade Journal",
         description: "Logs every trade against real account data. Nothing to skip on a losing day.",
+        icon: BookOpen,
     },
     {
         title: "Cross-Account P&L",
         description: "Aggregated real numbers across every account, reflected instantly.",
+        icon: TrendingUp,
     }
 ];
 
@@ -88,25 +92,30 @@ export function ValueStackSection() {
                     </h3>
                     
                     <div className="space-y-8">
-                        {deliverables.map((item, idx) => (
-                            <motion.div
-                                key={item.title}
-                                initial={{ opacity: 0, x: -20 }}
-                                whileInView={{ opacity: 1, x: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.5, delay: idx * 0.1 }}
-                                className="flex items-start gap-5 group/item"
-                            >
-                                <div className="mt-1 relative">
-                                    <div className="absolute inset-0 bg-[#3fd6e0] blur-md opacity-0 group-hover/item:opacity-50 transition-opacity" />
-                                    <CheckCircle2 className="relative w-6 h-6 text-[#3fd6e0] shrink-0" />
-                                </div>
-                                <div>
-                                    <h4 className="text-[#f4f7f9] text-lg font-medium mb-1 group-hover/item:text-[#3fd6e0] transition-colors">{item.title}</h4>
-                                    <p className="text-[#f4f7f9]/60">{item.description}</p>
-                                </div>
-                            </motion.div>
-                        ))}
+                        {deliverables.map((item, idx) => {
+                            const Icon = item.icon;
+                            return (
+                                <motion.div
+                                    key={item.title}
+                                    initial={{ opacity: 0, x: -20 }}
+                                    whileInView={{ opacity: 1, x: 0 }}
+                                    viewport={{ once: true }}
+                                    transition={{ duration: 0.5, delay: idx * 0.1 }}
+                                    className="flex items-start gap-5 group/item"
+                                >
+                                    <div className="mt-1 relative shrink-0">
+                                        <div className="absolute inset-0 bg-[#3fd6e0] blur-md opacity-0 group-hover/item:opacity-50 transition-opacity" />
+                                        <div className="relative w-10 h-10 rounded-xl bg-[#3fd6e0]/10 border border-[#3fd6e0]/20 flex items-center justify-center group-hover/item:bg-[#3fd6e0]/20 transition-colors">
+                                            <Icon className="w-5 h-5 text-[#3fd6e0]" />
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <h4 className="text-[#f4f7f9] text-lg font-medium mb-1 group-hover/item:text-[#3fd6e0] transition-colors">{item.title}</h4>
+                                        <p className="text-[#f4f7f9]/60">{item.description}</p>
+                                    </div>
+                                </motion.div>
+                            );
+                        })}
                     </div>
                 </GlowCard>
             </div>

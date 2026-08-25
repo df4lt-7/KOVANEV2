@@ -1,36 +1,32 @@
 "use client";
 
-import React from "react";
 import { motion } from "framer-motion";
 
 export function AboutSection() {
     return (
-        <section className="relative py-32 bg-[#050709] border-t border-[#f4f7f9]/[0.07]">
+        <section className="min-h-screen flex items-center justify-center py-24 bg-[#020202] relative">
             <div className="container mx-auto px-6 max-w-4xl text-center">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-100px" }}
-                    transition={{ duration: 0.8, ease: "easeOut" }}
+                    viewport={{ once: true, margin: "-20%" }}
+                    transition={{ duration: 1.5, ease: "easeOut" }}
                 >
-                    <h2 className="text-3xl md:text-5xl font-bold text-[#f4f7f9] tracking-[-0.03em] mb-8">
-                        The philosophy behind Kovane.
+                    <div className="text-[10px] font-mono text-[#3fd6e0]/80 uppercase tracking-[0.3em] mb-12">
+                        About KOVANE
+                    </div>
+                    <h2 className="text-3xl md:text-5xl font-medium tracking-tight text-white/90 mb-12 leading-[1.2]">
+                        Built by Traders. <br />
+                        <span className="text-[#3fd6e0]">Engineered for Precision.</span>
                     </h2>
-                    
-                    <div className="space-y-6 text-[#f4f7f9]/60 leading-relaxed text-lg max-w-3xl mx-auto text-left md:text-center">
-                        <p>
-                            Kovane was built for a very specific type of trader. 
-                            The kind who values hard data over ego. 
-                            The kind who understands that prop firms don't care about your excuses—they only care about your drawdown limits.
+                    <div className="space-y-6">
+                        <p className="text-base md:text-lg text-white/50 font-light leading-relaxed max-w-2xl mx-auto tracking-wide">
+                            We built KOVANE because we were sick of the manual friction and emotional execution gaps that stop traders from scaling prop firm capital. We couldn&apos;t find a tool that measured execution discipline rather than just outcome. 
                         </p>
-                        <p>
-                            Originally conceived as a concept called TradeFlow, Kovane is the evolution of that vision into a multi-module SaaS platform. 
-                            We aren't building a social network. We aren't building a place to flex. 
-                            We are building an automated intelligence engine that tells you exactly what you did, so you can stop lying to yourself and start getting funded.
+                        <p className="text-base md:text-lg text-white/50 font-light leading-relaxed max-w-2xl mx-auto tracking-wide">
+                            So we solved our own problem. Now, we&apos;re giving it to you.
                         </p>
                     </div>
-                    
-                    <div className="mt-16 w-12 h-[1px] bg-[#3fd6e0] mx-auto opacity-50" />
                 </motion.div>
             </div>
         </section>

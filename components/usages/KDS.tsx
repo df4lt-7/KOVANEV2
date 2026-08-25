@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { GlassPanel } from "@/components/GlassPanel";
+import { GlassPanel } from "@/components/usages/GlassPanel";
 import { getTdsStatus } from "@/lib/getTdsStatus";
 
 interface TdsScoreCardProps {
@@ -42,7 +42,8 @@ export default function TdsScoreCard({
     const dashOffset = circumference * (1 - pct);
 
     return (
-        <GlassPanel className="flex items-center justify-center border-glass-border justify-items-center-safe bg-bg-elevated p-6">
+        <>
+        <div className="flex items-center justify-center  justify-items-center-safe  p-6">
             <div className="relative flex items-center gap-8">
                 {/* Ring */}
                 <div className="relative shrink-0" style={{ width: radius * 2, height: radius * 2 }}>
@@ -112,6 +113,7 @@ export default function TdsScoreCard({
                     <p className="text-text-dim font-mono text-xs">{subtext}</p>
                 </div>
             </div>
-        </GlassPanel>
+        </div>
+        </>
     );
 }
