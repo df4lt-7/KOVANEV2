@@ -2,8 +2,7 @@ import { Fraunces, Inter, IBM_Plex_Mono } from 'next/font/google';
 import { Metadata } from "next";
 import React from "react";
 import "./globals.css";
-import Header from "@/components/Header";
-import { ThemeProvider } from "@/components/theme-provider"; // Updated import
+import { ThemeProvider } from "@/components/usages/theme-provider"; // Updated import
 
 const fraunces = Fraunces({ subsets: ['latin'], variable: '--font-fraunces' });
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
