@@ -1,19 +1,13 @@
-"use client";
-
-import { useState, useEffect } from "react";
-
-export function CurrentYear() {
-    const [formattedDate, setFormattedDate] = useState<string>("");
-
-    useEffect(() => {
-        // Computed safely on the client side after hydration
-        const date = new Date();
-        const dayOfWeek = date.toLocaleDateString("en-US", { weekday: "long" });
-        const day = date.getDate();
-        const month = date.toLocaleDateString("en-US", { month: "long" });
-        const year = date.getFullYear();
-
-        setFormattedDate(`${year}`);
-    }, []);}
-
-
+// "use client";
+//
+// import { useState, useEffect } from "react";
+//
+// export default function CurrentYear() {
+//     const [year, setYear] = useState(new Date().getFullYear());
+//
+//     useEffect(() => {
+//         setYear(new Date().getFullYear());
+//     }, []);
+//
+//     return <>{year}</>;
+// }

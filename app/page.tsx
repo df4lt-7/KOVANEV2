@@ -1,7 +1,7 @@
 import {Metadata} from "next";
 import Header_Landing from "@/components/landing/Header_Landing";
 import {KovaneLogo} from "@/components/usages/KovaneLogo";
-import {CurrentYear} from '@/components/landing/Currentyear'
+// import {CurrentYear} from '@/components/landing/Currentyear'
 // New V2 Components
 import {HeroSection_V2} from "@/components/landing/HeroSection_V2";
 import {SpeechToTextSection} from "@/components/landing/SpeechToTextSection";
@@ -47,7 +47,7 @@ export default function LandingPage() {
                 <div className="container mx-auto px-6 flex flex-col items-center">
                     <KovaneLogo className="w-8 h-12 mb-6 opacity-60" />
                     <p className="text-[#f4f7f9]/35 text-sm">
-                        &copy; {CurrentYear} Kovane. All rights reserved.
+                        {/*&copy; {CurrentYear} Kovane. All rights reserved.*/}
                     </p>
                 </div>
             </footer>

@@ -1,7 +1,4 @@
 'use client'
-
-import { useState, useEffect } from "react";
-
 interface GreetingHeaderProps {
     name: string;
     accountsConnected: number;
@@ -13,24 +10,16 @@ export default function GreetingHeader({
                                            accountsConnected,
                                            lastSyncedMinutesAgo,
                                        }: GreetingHeaderProps) {
-    // greeting() and getFormattedDate() both read local time, which differs
-    // between server and client — so we don't render their output until
-    // after mount, to avoid a hydration mismatch.
-    const [mounted, setMounted] = useState(false);
-    useEffect(() => {
-        setMounted(true);
-    }, []);
-
-    // UTC-based, so this is identical on server and client — safe pre-mount.
+    const formattedDate = getFormattedDate();
     const activeSession = getActiveSession();
 
     return (
         <div className="mb-6">
             <h1 className="font-display text-white mb-2 text-2xl">
-                {mounted ? greeting() : "Welcome"} , {name}.
+                {greeting()} , {name}.
             </h1>
             <p className="text-sm text-white/40">
-                {mounted ? getFormattedDate() : "\u00A0"}. {activeSession}
+                {formattedDate}. {activeSession}
             </p>
         </div>
     );
@@ -52,10 +41,10 @@ function getFormattedDate(): string {
     const date = new Date();
     const dayOfWeek = date.toLocaleDateString("en-US", { weekday: "long" });
     const day = date.getDate();
-    const suffix = getOrdinalSuffix(day);
     const month = date.toLocaleDateString("en-US", { month: "long" });
     const year = date.getFullYear();
-    return `${dayOfWeek} ${day}${suffix} ${month} ${year}`;
+
+    return `${dayOfWeek} ${day}${getOrdinalSuffix(day)} ${month} ${year}`;
 }
 
 // Calculates active market based strictly on UTC to avoid timezone differences
@@ -81,10 +70,9 @@ function getActiveSession(): string {
 
     return "Market Closed";
 }
-
-function greeting(): string {
-    const hour = new Date().getHours();
-    if (hour >= 4 && hour < 12) return "Good Morning";
-    if (hour >= 12 && hour < 20) return "Good Afternoon";
-    return "Good Evening";
+const greeting =()=>{
+    const date = new Date().getHours();
+    if (date >= 4 && date < 12) return"Good Morning"
+    if (date >= 12 && date < 20) return"Good Afternoon"
+    return "Good Evening"
 }
