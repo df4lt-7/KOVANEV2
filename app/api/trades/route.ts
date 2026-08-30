@@ -1,4 +1,5 @@
 // app/api/trades/route.ts
+import { z } from 'zod';
 
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
@@ -57,7 +58,7 @@ export async function POST(request: NextRequest) {
     const parsed = createTradeSchema.safeParse(body);
     if (!parsed.success) {
         return NextResponse.json(
-            errorResponse('Validation failed', 400, parsed.error.flatten().fieldErrors),
+            errorResponse('Validation failed', 400, z.flattenError(parsed.error).fieldErrors),
             { status: 400 }
         );
     }
