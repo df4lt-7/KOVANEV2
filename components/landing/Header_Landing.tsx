@@ -90,13 +90,13 @@ const Header = () => {
                                 ))}
                                 <div className="mt-2 flex flex-col gap-3 border-t border-[#f4f7f9]/10 pt-4">
                                     <Link
-                                        href="/sign-in"
+                                        href="/login"
                                         className="text-[#f4f7f9]/60 transition-colors hover:text-[#f4f7f9]"
                                     >
                                         Login
                                     </Link>
                                     <Link
-                                        href="/sign-in"
+                                        href="/sign-up"
                                         className="border border-[#3fd6e0]/30 bg-[#3fd6e0]/10 px-5 py-3 text-center font-medium text-[#3fd6e0] transition-colors hover:bg-[#3fd6e0]/20"
                                     >
                                         Get Started

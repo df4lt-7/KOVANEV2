@@ -11,7 +11,9 @@ import { errorResponse } from '@/lib/validations';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-export async function POST(_request: NextRequest, { params }: { params: { id: string } }) {
+// Next.js 15+: params is a Promise, must be awaited before use.
+export async function POST(_request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+    const { id } = await params;
     const supabase = await createClient();
 
     const { data: { user }, error: authError } = await supabase.auth.getUser();
@@ -19,7 +21,7 @@ export async function POST(_request: NextRequest, { params }: { params: { id: st
         return NextResponse.json(errorResponse('Not authenticated', 401), { status: 401 });
     }
 
-    if (!UUID_RE.test(params.id)) {
+    if (!UUID_RE.test(id)) {
         return NextResponse.json(errorResponse('Invalid account id', 400), { status: 400 });
     }
 
@@ -28,7 +30,7 @@ export async function POST(_request: NextRequest, { params }: { params: { id: st
     // route doesn't trust its own auth check alone to gate access to the
     // vault, the database does too.
     const { data, error } = await supabase.rpc('get_account_platform_password', {
-        p_account_id: params.id,
+        p_account_id: id,
     });
 
     if (error) {

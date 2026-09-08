@@ -36,6 +36,7 @@ export default async function PerformancePage() {
             ],
         }
     ];
+    const
 
     return (
         <div className="space-y-6 w-full max-w-7xl mx-auto">

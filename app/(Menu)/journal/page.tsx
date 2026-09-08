@@ -33,7 +33,7 @@ const TRADES: Trade[] = [
     { id: 6, date: "2024-07-21", displayDate: "Jul 21, 2024", account: "MyFundedFX", symbol: "USDJPY", type: "Short", r: 0.9, pnl: "$450.00", setup: "Trend continuation", grade: "A", notes: "Clean intraday setup following Asian session.", status: "Closed", entryReflection: null, exitReflection: "Followed the plan perfectly. Asian session gave a clean setup.", exitReflectionLate: false, closedAt: "2024-07-21T15:00:00Z" },
 ];
 
-export default function JournalPage() {
+function JournalContent() {
     const [selectedTrade, setSelectedTrade] = useState<Trade | null>(null);
     const [trades, setTrades] = useState<Trade[]>(TRADES);
     const searchParams = useSearchParams();
@@ -519,3 +519,12 @@ export default function JournalPage() {
         </div>
     );
 }
+
+export default function JournalPage() {
+    return (
+        <React.Suspense fallback={<div className="text-text-muted p-8">Loading journal...</div>}>
+            <JournalContent />
+        </React.Suspense>
+    );
+}
+

@@ -21,7 +21,7 @@ export const createAccountSchema = z.object({
     server: z.string().trim().max(150).nullable().optional(), // reference info only — never used for a live connection
     platform_login: z.string().trim().max(100).nullable().optional(), // reference info only
     platform_password: z.string().min(1).max(500).nullable().optional(), // NEVER stored directly — routed through vault via set_account_platform_password()
-    initial_balance: z.number().positive('initial_balance must be greater than 0'),
+    initial_balance: z.number().nonnegative('initial_balance must be 0 or greater').max(10_000_000, 'initial_balance must be 10,000,000 or less'),
     currency: z.string().trim().length(3).toUpperCase().optional(), // defaults to 'USD' in the DB if omitted
     rule_template_id: z.uuid().nullable().optional(),
 });
@@ -63,9 +63,9 @@ export const createTradingPlanSchema = z.object({
 // weekend holding rules, lot-size caps, etc.) — new rule types don't
 // require a migration, they just go in here as key/value pairs.
 const baseRuleFields = {
-    max_drawdown: z.number().positive('max_drawdown must be greater than 0'),
-    daily_loss_limit: z.number().positive('daily_loss_limit must be greater than 0'), // "daily drawdown" in product language
-    profit_target: z.number().positive('profit_target must be greater than 0'),
+    max_drawdown: z.number().nonnegative('max_drawdown must be 0 or greater').max(10_000_000, 'max_drawdown must be 10,000,000 or less'),
+    daily_loss_limit: z.number().nonnegative('daily_loss_limit must be 0 or greater').max(10_000_000, 'daily_loss_limit must be 10,000,000 or less'), // "daily drawdown" in product language
+    profit_target: z.number().nonnegative('profit_target must be 0 or greater').max(10_000_000, 'profit_target must be 10,000,000 or less'),
     min_trading_days: z.number().int().positive().nullable().optional(),
     firm_name: z.string().trim().max(100).nullable().optional(), // optional label, e.g. "My FTMO Challenge"
     additional_rules: z.record(z.string(), z.union([z.string(), z.number(), z.boolean()])).nullable().optional(),
@@ -108,6 +108,7 @@ export const updateProfileSchema = z.object({
 }).strict();
 
 export const signupSchema = z.object({
+    full_name: z.string().trim().min(1, 'Name is required').max(100),
     email: z.email('Enter a valid email address').trim(),
     password: z.string().min(8, 'Password must be at least 8 characters'),
 });
@@ -126,3 +127,10 @@ export const renameAccountSchema = z.object({
 export function errorResponse(message: string, status: number, details?: unknown) {
     return { error: message, ...(details ? { details } : {}) };
 }
+export const updateAccountCredentialsSchema = z.object({
+    nickname: z.string().trim().min(1).max(100).nullable().optional(),
+    platform: z.string().trim().max(50).nullable().optional(),
+    server: z.string().trim().max(150).nullable().optional(),
+    platform_login: z.string().trim().max(100).nullable().optional(),
+    password: z.string().min(1).max(500).nullable().optional(),
+}).strict();

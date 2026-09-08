@@ -7,7 +7,12 @@ import { updateTradeSchema, errorResponse } from '@/lib/validations';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-export async function GET(_request: NextRequest, { params }: { params: { id: string } }) {
+// Next.js 15+: params is a Promise, must be awaited before use — this was
+// the root cause of "Invalid account id"/"Invalid trade id" errors when
+// params.id was read directly without awaiting first (it silently
+// evaluated to undefined, which fails the UUID regex).
+export async function GET(_request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+    const { id } = await params;
     const supabase = await createClient();
 
     const { data: { user }, error: authError } = await supabase.auth.getUser();
@@ -15,11 +20,11 @@ export async function GET(_request: NextRequest, { params }: { params: { id: str
         return NextResponse.json(errorResponse('Not authenticated', 401), { status: 401 });
     }
 
-    if (!UUID_RE.test(params.id)) {
+    if (!UUID_RE.test(id)) {
         return NextResponse.json(errorResponse('Invalid trade id', 400), { status: 400 });
     }
 
-    const { data, error } = await supabase.from('trades').select('*').eq('id', params.id).single();
+    const { data, error } = await supabase.from('trades').select('*').eq('id', id).single();
 
     if (error || !data) {
         return NextResponse.json(errorResponse('Trade not found', 404), { status: 404 });
@@ -28,7 +33,8 @@ export async function GET(_request: NextRequest, { params }: { params: { id: str
     return NextResponse.json({ trade: data });
 }
 
-export async function PATCH(request: NextRequest, { params }: { params: { id: string } }) {
+export async function PATCH(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+    const { id } = await params;
     const supabase = await createClient();
 
     const { data: { user }, error: authError } = await supabase.auth.getUser();
@@ -36,7 +42,7 @@ export async function PATCH(request: NextRequest, { params }: { params: { id: st
         return NextResponse.json(errorResponse('Not authenticated', 401), { status: 401 });
     }
 
-    if (!UUID_RE.test(params.id)) {
+    if (!UUID_RE.test(id)) {
         return NextResponse.json(errorResponse('Invalid trade id', 400), { status: 400 });
     }
 
@@ -70,7 +76,7 @@ export async function PATCH(request: NextRequest, { params }: { params: { id: st
         const { data: trade } = await supabase
             .from('trades')
             .select('entry_price, stop_loss, direction')
-            .eq('id', params.id)
+            .eq('id', id)
             .single();
 
         if (trade?.entry_price && trade?.stop_loss) {
@@ -89,7 +95,7 @@ export async function PATCH(request: NextRequest, { params }: { params: { id: st
     const { data, error } = await supabase
         .from('trades')
         .update(updatePayload)
-        .eq('id', params.id)
+        .eq('id', id)
         .select()
         .single();
 
@@ -101,7 +107,8 @@ export async function PATCH(request: NextRequest, { params }: { params: { id: st
     return NextResponse.json({ trade: data });
 }
 
-export async function DELETE(_request: NextRequest, { params }: { params: { id: string } }) {
+export async function DELETE(_request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+    const { id } = await params;
     const supabase = await createClient();
 
     const { data: { user }, error: authError } = await supabase.auth.getUser();
@@ -109,14 +116,14 @@ export async function DELETE(_request: NextRequest, { params }: { params: { id: 
         return NextResponse.json(errorResponse('Not authenticated', 401), { status: 401 });
     }
 
-    if (!UUID_RE.test(params.id)) {
+    if (!UUID_RE.test(id)) {
         return NextResponse.json(errorResponse('Invalid trade id', 400), { status: 400 });
     }
 
     const { error, count } = await supabase
         .from('trades')
         .delete({ count: 'exact' })
-        .eq('id', params.id);
+        .eq('id', id);
 
     if (error) {
         console.error('[DELETE /api/trades/:id]', error);

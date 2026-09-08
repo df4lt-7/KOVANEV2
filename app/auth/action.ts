@@ -12,6 +12,7 @@ export async function signup(formData: FormData) {
     // casts on formData.get() lie to TypeScript if the field is missing
     // (you'd get null pretending to be a string); this actually checks.
     const parsed = signupSchema.safeParse({
+        full_name: formData.get('full_name'),
         email: formData.get('email'),
         password: formData.get('password'),
     })
@@ -33,6 +34,14 @@ export async function signup(formData: FormData) {
             // route — meaning they'd confirm their email but never actually
             // get signed into Kovane.
             emailRedirectTo: `${origin}/auth/callback`,
+            // This lands in auth.users.raw_user_meta_data — exactly what
+            // handle_new_user() already reads via raw_user_meta_data->>'full_name'
+            // when it creates the profiles row. No separate write needed here;
+            // the trigger picks this up automatically the moment the user is
+            // created.
+            data: {
+                full_name: parsed.data.full_name,
+            },
         },
     })
 
@@ -62,7 +71,7 @@ export async function login(formData: FormData) {
 
     if (!parsed.success) {
         const message = parsed.error.issues[0]?.message ?? 'Invalid input'
-        redirect('/login?error=' + encodeURIComponent(message))
+        redirect('/signup?error=' + encodeURIComponent(message))
     }
 
     const supabase = await createClient()
@@ -73,7 +82,7 @@ export async function login(formData: FormData) {
     })
 
     if (error) {
-        redirect('/login?error=' + encodeURIComponent(error.message))
+        redirect('/signup?error=' + encodeURIComponent(error.message))
     }
 
     redirect('/dashboard')
@@ -82,7 +91,7 @@ export async function login(formData: FormData) {
 export async function logout() {
     const supabase = await createClient()
     await supabase.auth.signOut()
-    redirect('/login')
+    redirect('/signup')
 }
 
 export async function deleteAccount() {
@@ -90,7 +99,7 @@ export async function deleteAccount() {
 
     const { data: { user }, error: authError } = await supabase.auth.getUser()
     if (authError || !user) {
-        redirect('/login')
+        redirect('/signup')
     }
 
     // Step 1: clear all owned data in the deterministic, RESTRICT-safe

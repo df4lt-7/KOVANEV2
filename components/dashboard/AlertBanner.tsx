@@ -12,7 +12,7 @@ export default function AlertBanner({ label, message, cta }: AlertBannerProps) {
                 <span className="text-accent-risk font-medium">{label}</span>
                 <span className="text-text-muted">{message}</span>
             </div>
-            <a href={"/account/[accountID]"} className="text-text-muted text-sm hover:underline focus:underline cursor-pointer">
+            <a href={"/account/[id]"} className="text-text-muted text-sm hover:underline focus:underline cursor-pointer">
                 {cta} →
             </a>
         </div></GlassPanel>

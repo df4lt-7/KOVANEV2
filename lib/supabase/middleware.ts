@@ -1,4 +1,4 @@
-import { createServerClient } from "@supabase/ssr";
+import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
 export async function updateSession(request: NextRequest) {
@@ -35,17 +35,16 @@ export async function updateSession(request: NextRequest) {
     // routes — but NOT /api routes. Every API route already does its own
     // auth.getUser() check and returns a clean { error: ... } JSON 401.
     // Without excluding /api here, an unauthenticated fetch() call would
-    // get redirected to an HTML /login page instead of that JSON response
+    // get redirected to an HTML /signup page instead of that JSON response
     // — silently breaking any frontend code that expects JSON back.
     if (
         !user &&
-        !request.nextUrl.pathname.startsWith('/login') &&
         !request.nextUrl.pathname.startsWith('/signup') &&
         !request.nextUrl.pathname.startsWith('/auth') &&
         !request.nextUrl.pathname.startsWith('/api')
     ) {
         const url = request.nextUrl.clone()
-        url.pathname = '/login'
+        url.pathname = '/signup'
         return NextResponse.redirect(url)
     }
 

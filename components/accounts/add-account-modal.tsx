@@ -139,7 +139,7 @@ export function AddAccountModal({ onClose, onCreated }: { onClose: () => void; o
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
             <div className="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity" onClick={onClose} />
 
-            <GlassPanel className="relative z-10 w-full max-w-lg max-h-[85vh] flex flex-col p-6 sm:p-8 bg-[#0A0B0D]/95 border-[#35D0BA]/20 shadow-2xl overflow-hidden">
+            <GlassPanel className="relative z-10 w-full max-w-lg p-8 bg-[#0A0B0D]/95 border-[#35D0BA]/20 shadow-2xl">
                 <button
                     className="absolute top-4 right-4 z-20 text-text-muted hover:text-white transition-colors p-1 bg-white/5 rounded-full hover:bg-white/10"
                     onClick={onClose}
@@ -147,28 +147,26 @@ export function AddAccountModal({ onClose, onCreated }: { onClose: () => void; o
                     <X className="w-5 h-5" />
                 </button>
 
-                <div className="flex-shrink-0">
-                    <h2 className="text-2xl font-display text-white mb-1">
-                        {step === 'account' ? 'Connect New Account' : 'Set Account Rules'}
-                    </h2>
-                    <p className="text-xs text-text-dim mb-4">
-                        {step === 'account' ? 'Step 1 of 2' : 'Step 2 of 2 — almost done'}
-                    </p>
+                <h2 className="text-2xl font-display text-white mb-1">
+                    {step === 'account' ? 'Connect New Account' : 'Set Account Rules'}
+                </h2>
+                <p className="text-xs text-text-dim mb-6">
+                    {step === 'account' ? 'Step 1 of 2' : 'Step 2 of 2 — almost done'}
+                </p>
 
-                    {formError && (
-                        <div className="mb-4 rounded-lg bg-red-500/10 border border-red-500/20 px-4 py-2 text-sm text-red-400">
-                            {formError}
-                        </div>
-                    )}
-                </div>
+                {formError && (
+                    <div className="mb-4 rounded-lg bg-red-500/10 border border-red-500/20 px-4 py-2.5 text-sm text-red-400">
+                        {formError}
+                    </div>
+                )}
 
                 {step === 'account' && (
-                    <div className="flex-1 overflow-y-auto pr-1">
-                        <p className="text-sm text-text-muted mb-4">
+                    <>
+                        <p className="text-sm text-text-muted mb-6">
                             Server, login, and password are for your own reference only — Kovane doesn&apos;t connect to your broker automatically.
                         </p>
 
-                        <div className="flex mb-4 bg-[#12151A] border border-glass-border rounded-lg p-1">
+                        <div className="flex mb-6 bg-[#12151A] border border-glass-border rounded-lg p-1">
                             {ACCOUNT_TYPE_TABS.map((tab) => (
                                 <button
                                     key={tab.value}
@@ -183,15 +181,15 @@ export function AddAccountModal({ onClose, onCreated }: { onClose: () => void; o
                             ))}
                         </div>
 
-                        <form className="space-y-4" onSubmit={handleAccountSubmit}>
+                        <form className="space-y-5" onSubmit={handleAccountSubmit}>
                             <div>
-                                <label className="block text-xs text-text-muted uppercase tracking-wider mb-1.5">Broker</label>
+                                <label className="block text-xs text-text-muted uppercase tracking-wider mb-2">Broker</label>
                                 <input
                                     name="broker_name"
                                     type="text"
                                     required
                                     placeholder="e.g. FTMO, MyFundedFX"
-                                    className="w-full bg-[#12151A] border border-glass-border text-sm rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-[#35D0BA] transition-colors"
+                                    className="w-full bg-[#12151A] border border-glass-border text-sm rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#35D0BA] transition-colors"
                                 />
                                 {fieldErrors.broker_name && (
                                     <p className="text-xs text-[#E8A33D] mt-1">{fieldErrors.broker_name[0]}</p>
@@ -199,12 +197,12 @@ export function AddAccountModal({ onClose, onCreated }: { onClose: () => void; o
                             </div>
 
                             <div>
-                                <label className="block text-xs text-text-muted uppercase tracking-wider mb-1.5">Account Name</label>
+                                <label className="block text-xs text-text-muted uppercase tracking-wider mb-2">Account Name</label>
                                 <input
                                     name="nickname"
                                     type="text"
                                     placeholder="e.g. FTMO — Phase 2"
-                                    className="w-full bg-[#12151A] border border-glass-border text-sm rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-[#35D0BA] transition-colors"
+                                    className="w-full bg-[#12151A] border border-glass-border text-sm rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#35D0BA] transition-colors"
                                 />
                                 {fieldErrors.nickname && (
                                     <p className="text-xs text-[#E8A33D] mt-1">{fieldErrors.nickname[0]}</p>
@@ -213,70 +211,71 @@ export function AddAccountModal({ onClose, onCreated }: { onClose: () => void; o
 
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-xs text-text-muted uppercase tracking-wider mb-1.5">Server</label>
+                                    <label className="block text-xs text-text-muted uppercase tracking-wider mb-2">Server</label>
                                     <input
                                         name="server"
                                         type="text"
                                         placeholder="Broker-Server"
-                                        className="w-full bg-[#12151A] border border-glass-border text-sm rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-[#35D0BA] transition-colors"
+                                        className="w-full bg-[#12151A] border border-glass-border text-sm rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#35D0BA] transition-colors"
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-xs text-text-muted uppercase tracking-wider mb-1.5">Platform</label>
+                                    <label className="block text-xs text-text-muted uppercase tracking-wider mb-2">Platform</label>
                                     <input
                                         name="platform"
                                         type="text"
                                         placeholder="e.g. MetaTrader 5"
-                                        className="w-full bg-[#12151A] border border-glass-border text-sm rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-[#35D0BA] transition-colors"
+                                        className="w-full bg-[#12151A] border border-glass-border text-sm rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#35D0BA] transition-colors"
                                     />
                                 </div>
                             </div>
 
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-xs text-text-muted uppercase tracking-wider mb-1.5">Login ID</label>
+                                    <label className="block text-xs text-text-muted uppercase tracking-wider mb-2">Login ID</label>
                                     <input
                                         name="platform_login"
                                         type="text"
                                         placeholder="Account Number"
-                                        className="w-full bg-[#12151A] border border-glass-border text-sm rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-[#35D0BA] transition-colors"
+                                        className="w-full bg-[#12151A] border border-glass-border text-sm rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#35D0BA] transition-colors"
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-xs text-text-muted uppercase tracking-wider mb-1.5">Password</label>
+                                    <label className="block text-xs text-text-muted uppercase tracking-wider mb-2">Password</label>
                                     <input
                                         name="platform_password"
                                         type="password"
                                         placeholder="••••••••"
-                                        className="w-full bg-[#12151A] border border-glass-border text-sm rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-[#35D0BA] transition-colors"
+                                        className="w-full bg-[#12151A] border border-glass-border text-sm rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#35D0BA] transition-colors"
                                     />
                                 </div>
                             </div>
 
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-xs text-text-muted uppercase tracking-wider mb-1.5">Initial Balance</label>
+                                    <label className="block text-xs text-text-muted uppercase tracking-wider mb-2">Initial Balance</label>
                                     <input
                                         name="initial_balance"
                                         type="number"
                                         step="0.01"
                                         min="0"
+                                        max="10000000"
                                         required
                                         placeholder="100000"
-                                        className="w-full bg-[#12151A] border border-glass-border text-sm rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-[#35D0BA] transition-colors"
+                                        className="w-full bg-[#12151A] border border-glass-border text-sm rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#35D0BA] transition-colors"
                                     />
                                     {fieldErrors.initial_balance && (
                                         <p className="text-xs text-[#E8A33D] mt-1">{fieldErrors.initial_balance[0]}</p>
                                     )}
                                 </div>
                                 <div>
-                                    <label className="block text-xs text-text-muted uppercase tracking-wider mb-1.5">Currency</label>
+                                    <label className="block text-xs text-text-muted uppercase tracking-wider mb-2">Currency</label>
                                     <input
                                         name="currency"
                                         type="text"
                                         maxLength={3}
                                         placeholder="USD"
-                                        className="w-full bg-[#12151A] border border-glass-border text-sm rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-[#35D0BA] transition-colors uppercase"
+                                        className="w-full bg-[#12151A] border border-glass-border text-sm rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#35D0BA] transition-colors uppercase"
                                     />
                                 </div>
                             </div>
@@ -289,117 +288,118 @@ export function AddAccountModal({ onClose, onCreated }: { onClose: () => void; o
                                 {submitting ? 'Connecting...' : 'Continue to rules'}
                             </button>
                         </form>
-                    </div>
+                    </>
                 )}
 
                 {step === 'rules' && createdAccountId && (
-                    <div className="flex-1 overflow-y-auto pr-1">
-                        <form className="space-y-4" onSubmit={handleRulesSubmit}>
-                            <div className="grid grid-cols-2 gap-4">
-                                <div>
-                                    <label className="block text-xs text-text-muted uppercase tracking-wider mb-1.5">Max Drawdown</label>
-                                    <input
-                                        name="max_drawdown"
-                                        type="number"
-                                        step="0.01"
-                                        min="0"
-                                        required
-                                        placeholder="10000"
-                                        className="w-full bg-[#12151A] border border-glass-border text-sm rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-[#35D0BA] transition-colors"
-                                    />
-                                    {fieldErrors.max_drawdown && (
-                                        <p className="text-xs text-[#E8A33D] mt-1">{fieldErrors.max_drawdown[0]}</p>
-                                    )}
-                                </div>
-                                <div>
-                                    <label className="block text-xs text-text-muted uppercase tracking-wider mb-1.5">Daily Drawdown</label>
-                                    <input
-                                        name="daily_loss_limit"
-                                        type="number"
-                                        step="0.01"
-                                        min="0"
-                                        required
-                                        placeholder="5000"
-                                        className="w-full bg-[#12151A] border border-glass-border text-sm rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-[#35D0BA] transition-colors"
-                                    />
-                                    {fieldErrors.daily_loss_limit && (
-                                        <p className="text-xs text-[#E8A33D] mt-1">{fieldErrors.daily_loss_limit[0]}</p>
-                                    )}
-                                </div>
-                            </div>
-
+                    <form className="space-y-5" onSubmit={handleRulesSubmit}>
+                        <div className="grid grid-cols-2 gap-4">
                             <div>
-                                <label className="block text-xs text-text-muted uppercase tracking-wider mb-1.5">Profit Target</label>
+                                <label className="block text-xs text-text-muted uppercase tracking-wider mb-2">Max Drawdown</label>
                                 <input
-                                    name="profit_target"
+                                    name="max_drawdown"
                                     type="number"
                                     step="0.01"
                                     min="0"
+                                    max="10000000"
                                     required
                                     placeholder="10000"
-                                    className="w-full bg-[#12151A] border border-glass-border text-sm rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-[#35D0BA] transition-colors"
+                                    className="w-full bg-[#12151A] border border-glass-border text-sm rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#35D0BA] transition-colors"
                                 />
-                                {fieldErrors.profit_target && (
-                                    <p className="text-xs text-[#E8A33D] mt-1">{fieldErrors.profit_target[0]}</p>
+                                {fieldErrors.max_drawdown && (
+                                    <p className="text-xs text-[#E8A33D] mt-1">{fieldErrors.max_drawdown[0]}</p>
                                 )}
                             </div>
-
-                            {isPropFirm && (
-                                <div>
-                                    <label className="block text-xs text-text-muted uppercase tracking-wider mb-1.5">
-                                        Consistency Score <span className="normal-case text-text-dim">(optional)</span>
-                                    </label>
-                                    <input
-                                        name="consistency_score"
-                                        type="number"
-                                        step="1"
-                                        min="0"
-                                        max="100"
-                                        placeholder="0–100"
-                                        className="w-full bg-[#12151A] border border-glass-border text-sm rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-[#35D0BA] transition-colors"
-                                    />
-                                    {fieldErrors.consistency_score && (
-                                        <p className="text-xs text-[#E8A33D] mt-1">{fieldErrors.consistency_score[0]}</p>
-                                    )}
-                                </div>
-                            )}
-
                             <div>
-                                <label className="block text-xs text-text-muted uppercase tracking-wider mb-1.5">
-                                    Rule set label <span className="normal-case text-text-dim">(optional)</span>
-                                </label>
+                                <label className="block text-xs text-text-muted uppercase tracking-wider mb-2">Daily Drawdown</label>
                                 <input
-                                    name="firm_name"
-                                    type="text"
-                                    placeholder="e.g. My FTMO Challenge Rules"
-                                    className="w-full bg-[#12151A] border border-glass-border text-sm rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-[#35D0BA] transition-colors"
+                                    name="daily_loss_limit"
+                                    type="number"
+                                    step="0.01"
+                                    min="0"
+                                    max="10000000"
+                                    required
+                                    placeholder="5000"
+                                    className="w-full bg-[#12151A] border border-glass-border text-sm rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#35D0BA] transition-colors"
                                 />
+                                {fieldErrors.daily_loss_limit && (
+                                    <p className="text-xs text-[#E8A33D] mt-1">{fieldErrors.daily_loss_limit[0]}</p>
+                                )}
                             </div>
+                        </div>
 
+                        <div>
+                            <label className="block text-xs text-text-muted uppercase tracking-wider mb-2">Profit Target</label>
+                            <input
+                                name="profit_target"
+                                type="number"
+                                step="0.01"
+                                min="0"
+                                max="10000000"
+                                required
+                                placeholder="10000"
+                                className="w-full bg-[#12151A] border border-glass-border text-sm rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#35D0BA] transition-colors"
+                            />
+                            {fieldErrors.profit_target && (
+                                <p className="text-xs text-[#E8A33D] mt-1">{fieldErrors.profit_target[0]}</p>
+                            )}
+                        </div>
+
+                        {isPropFirm && (
                             <div>
-                                <label className="block text-xs text-text-muted uppercase tracking-wider mb-1.5">
-                                    Min Trading Days <span className="normal-case text-text-dim">(optional)</span>
+                                <label className="block text-xs text-text-muted uppercase tracking-wider mb-2">
+                                    Consistency Score <span className="normal-case text-text-dim">(optional — not every firm scores this)</span>
                                 </label>
                                 <input
-                                    name="min_trading_days"
+                                    name="consistency_score"
                                     type="number"
                                     step="1"
                                     min="0"
-                                    placeholder="e.g. 5"
-                                    className="w-full bg-[#12151A] border border-glass-border text-sm rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-[#35D0BA] transition-colors"
+                                    max="100"
+                                    placeholder="0–100"
+                                    className="w-full bg-[#12151A] border border-glass-border text-sm rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#35D0BA] transition-colors"
                                 />
+                                {fieldErrors.consistency_score && (
+                                    <p className="text-xs text-[#E8A33D] mt-1">{fieldErrors.consistency_score[0]}</p>
+                                )}
                             </div>
+                        )}
 
-                            <button
-                                type="submit"
-                                disabled={submitting}
-                                className="w-full mt-4 flex items-center justify-center gap-2 bg-[#35D0BA] text-[#0A0B0D] px-5 py-3 rounded-lg font-medium hover:bg-[#1D7A8C] hover:text-white transition-colors disabled:opacity-50"
-                            >
-                                <Plus className="w-5 h-5" />
-                                {submitting ? 'Saving...' : 'Save rules'}
-                            </button>
-                        </form>
-                    </div>
+                        <div>
+                            <label className="block text-xs text-text-muted uppercase tracking-wider mb-2">
+                                Rule set label <span className="normal-case text-text-dim">(optional)</span>
+                            </label>
+                            <input
+                                name="firm_name"
+                                type="text"
+                                placeholder="e.g. My FTMO Challenge Rules"
+                                className="w-full bg-[#12151A] border border-glass-border text-sm rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#35D0BA] transition-colors"
+                            />
+                        </div>
+
+                        <div>
+                            <label className="block text-xs text-text-muted uppercase tracking-wider mb-2">
+                                Min Trading Days <span className="normal-case text-text-dim">(optional)</span>
+                            </label>
+                            <input
+                                name="min_trading_days"
+                                type="number"
+                                step="1"
+                                min="0"
+                                placeholder="e.g. 5"
+                                className="w-full bg-[#12151A] border border-glass-border text-sm rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#35D0BA] transition-colors"
+                            />
+                        </div>
+
+                        <button
+                            type="submit"
+                            disabled={submitting}
+                            className="w-full mt-4 flex items-center justify-center gap-2 bg-[#35D0BA] text-[#0A0B0D] px-5 py-3 rounded-lg font-medium hover:bg-[#1D7A8C] hover:text-white transition-colors disabled:opacity-50"
+                        >
+                            <Plus className="w-5 h-5" />
+                            {submitting ? 'Saving...' : 'Save rules'}
+                        </button>
+                    </form>
                 )}
             </GlassPanel>
         </div>

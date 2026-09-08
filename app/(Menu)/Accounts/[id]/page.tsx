@@ -18,6 +18,7 @@ export default function AccountDetailPage() {
 
     const [account, setAccount] = useState<Account | null>(null);
     const [trades, setTrades] = useState<Trade[]>([]);
+    const [ruleTemplate, setRuleTemplate] = useState<{ max_drawdown: number; daily_loss_limit: number; profit_target: number } | null>(null);
     const [loading, setLoading] = useState(true);
     const [loadError, setLoadError] = useState<string | null>(null);
 
@@ -33,12 +34,14 @@ export default function AccountDetailPage() {
         setLoading(true);
         setLoadError(null);
         try {
-            const [accountRes, tradesRes] = await Promise.all([
+            const [accountRes, tradesRes, ruleRes] = await Promise.all([
                 fetch(`/api/accounts/${accountId}`),
                 fetch(`/api/trades?account_id=${accountId}`),
+                fetch(`/api/rule-templates?account_id=${accountId}`),
             ]);
             const accountResult = await accountRes.json();
             const tradesResult = await tradesRes.json();
+            const ruleResult = await ruleRes.json();
 
             if (!accountRes.ok) {
                 setLoadError(accountResult.error ?? 'Failed to load account');
@@ -48,6 +51,10 @@ export default function AccountDetailPage() {
 
             setAccount(accountResult.account);
             setTrades(tradesRes.ok ? tradesResult.trades : []);
+            // No rule_template is a completely normal state (not every
+            // account has rules set) — null just means the metrics/chart
+            // thresholds below don't render, not an error.
+            setRuleTemplate(ruleRes.ok ? ruleResult.rule_template : null);
         } catch (err) {
             console.error('[AccountDetailPage] fetch failed:', err);
             setLoadError('Network error — check your connection');
@@ -140,9 +147,51 @@ export default function AccountDetailPage() {
                 {revealError && <p className="text-xs text-[#E8A33D] mt-2">{revealError}</p>}
             </GlassPanel>
 
+            {(() => {
+                const closedTrades = trades.filter((t) => t.closed_at && t.pnl_amount != null);
+                const totalPnl = closedTrades.reduce((sum, t) => sum + (t.pnl_amount ?? 0), 0);
+                const wins = closedTrades.filter((t) => (t.pnl_amount ?? 0) > 0).length;
+                const winRate = closedTrades.length > 0 ? ((wins / closedTrades.length) * 100).toFixed(1) : '0.0';
+
+                return (
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                        <GlassPanel className="p-4">
+                            <div className="text-xs text-text-muted font-mono mb-1">Total Account PnL</div>
+                            <div className={`text-xl font-mono font-bold ${totalPnl >= 0 ? 'text-[#4FB77D]' : 'text-red-400'}`}>
+                                {totalPnl >= 0 ? '+' : ''}${totalPnl.toLocaleString()}
+                            </div>
+                        </GlassPanel>
+                        <GlassPanel className="p-4">
+                            <div className="text-xs text-text-muted font-mono mb-1">Win Rate</div>
+                            <div className="text-xl font-mono font-bold text-white">{winRate}%</div>
+                        </GlassPanel>
+                        {/* Daily Loss Limit shown as a real number here, deliberately NOT
+                            as a line on the equity chart — it's a per-day reset rule, not
+                            a running account-level floor, so a flat line would misrepresent it. */}
+                        {ruleTemplate && (
+                            <GlassPanel className="p-4">
+                                <div className="text-xs text-text-muted font-mono mb-1">Daily Loss Limit</div>
+                                <div className="text-xl font-mono font-bold text-[#E8A33D]">${ruleTemplate.daily_loss_limit.toLocaleString()}</div>
+                            </GlassPanel>
+                        )}
+                        {ruleTemplate && (
+                            <GlassPanel className="p-4">
+                                <div className="text-xs text-text-muted font-mono mb-1">Profit Target Floor</div>
+                                <div className="text-xl font-mono font-bold text-[#35D0BA]">${(account.initial_balance + ruleTemplate.profit_target).toLocaleString()}</div>
+                            </GlassPanel>
+                        )}
+                    </div>
+                );
+            })()}
+
             <div>
-                <h2 className="text-lg font-display text-white mb-3">Equity</h2>
-                <EquityChart initialBalance={account.initial_balance} trades={trades} />
+                <h2 className="text-lg font-display text-white mb-3">Equity{ruleTemplate ? ' & Rule Thresholds' : ''}</h2>
+                <EquityChart
+                    initialBalance={account.initial_balance}
+                    trades={trades}
+                    maxDrawdown={ruleTemplate?.max_drawdown}
+                    profitTarget={ruleTemplate?.profit_target}
+                />
             </div>
 
             <div>
