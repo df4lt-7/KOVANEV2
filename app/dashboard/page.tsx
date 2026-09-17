@@ -6,6 +6,7 @@ import AlertBanner from "@/components/dashboard/AlertBanner";
 import MultiEquityChart from "@/components/dashboard/equityChart";
 import { Activity, Target, AlertCircle, TrendingUp, Sparkles, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { AddManualTradeButton } from "@/components/accounts/add-manual-trade-button";
 
 export default async function PerformancePage() {
     const recentTrades = [
@@ -36,7 +37,6 @@ export default async function PerformancePage() {
             ],
         }
     ];
-    const
 
     return (
         <div className="space-y-6 w-full max-w-7xl mx-auto">
@@ -51,7 +51,8 @@ export default async function PerformancePage() {
             />
 
             {/* Top Level Quick Metrics */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+
                 <GlassPanel className="p-4 flex items-center justify-between">
                     <div>
                         <p className="text-xs text-text-muted mb-1">Win Rate</p>
@@ -140,11 +141,14 @@ export default async function PerformancePage() {
                 </GlassPanel>
 
                 <div className="lg:col-span-2">
-                    <div className="mb-4 flex justify-between items-end">
+                    <div className="mb-4 flex justify-between items-center">
                         <h2 className="text-lg font-display text-white">Recent Trades</h2>
-                        <Link href="/journal" className="text-sm text-text-muted hover:text-white transition-colors flex items-center gap-1">
-                            View Journal <ArrowRight className="w-3 h-3" />
-                        </Link>
+                        <div className="flex items-center gap-3">
+                            <AddManualTradeButton buttonText="Log Trade" variant="glass" />
+                            <Link href="/journal" className="text-sm text-text-muted hover:text-white transition-colors flex items-center gap-1">
+                                View Journal <ArrowRight className="w-3 h-3" />
+                            </Link>
+                        </div>
                     </div>
                     <GlassPanel className="overflow-hidden">
                         <TradeLogTable trades={recentTrades}/>

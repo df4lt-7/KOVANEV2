@@ -102,7 +102,8 @@ export function HeroSection() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 1, delay: 1, ease: [0.16, 1, 0.3, 1] }}
                 >
-                    <Link href="/sign-in">
+                    <Link href="/sign-up">
+
                         <MagneticButton>
                             Become a Founding Member — $28/mo
                         </MagneticButton>

@@ -4,6 +4,7 @@ import React, { useState, useEffect, useMemo, useRef } from "react";
 import { GlassPanel } from "@/components/usages/GlassPanel";
 import { Search, Filter, Image as ImageIcon, X, Mic, MicOff, ChevronDown, AlertTriangle, Clock, CheckCircle2 } from "lucide-react";
 import { useSearchParams } from "next/navigation";
+import {AddManualTradeButton} from "@/components/accounts/add-manual-trade-button"
 
 type Trade = {
     id: number;
@@ -162,7 +163,11 @@ function JournalContent() {
 
     const activeFilters = [filterStatus, filterResult, filterSetup, filterAccount, filterGrade].filter(f => f !== "All").length + (filterMinR ? 1 : 0) + (filterMaxR ? 1 : 0);
 
-    const getReflectionStatus = (trade: Trade) => {
+    const getReflectionStatus = (trade: Trade & { is_manual?: boolean; source?: string }) => {
+        // Manual trades do not take reflection rate into account and are skipped
+        if (trade.is_manual || trade.source === "manual") {
+            return "complete";
+        }
         if (trade.status === "Open") {
             return trade.entryReflection ? "entry-done" : "entry-needed";
         }
@@ -198,6 +203,7 @@ function JournalContent() {
                         Filter{activeFilters > 0 && ` (${activeFilters})`}
                     </button>
                 </div>
+                <AddManualTradeButton buttonText="Log Trade" variant="glass" />
             </header>
 
             {/* Filter Panel */}

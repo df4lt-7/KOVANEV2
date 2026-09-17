@@ -53,7 +53,8 @@ export function PricingSection() {
                             </li>
                         </ul>
                         
-                        <Link href="/sign-in" className="block w-full relative px-8 py-4 bg-[#f4f7f9] hover:bg-white text-[#050709] font-semibold transition-colors mb-4 text-center">
+                        <Link href="/sign-up" className="block w-full relative px-8 py-4 bg-[#f4f7f9] hover:bg-white text-[#050709] font-semibold transition-colors mb-4 text-center">
+
                             Claim Founding Price
                         </Link>
 

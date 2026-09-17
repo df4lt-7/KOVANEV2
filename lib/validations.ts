@@ -26,17 +26,6 @@ export const createAccountSchema = z.object({
     rule_template_id: z.uuid().nullable().optional(),
 });
 
-export const createTradeSchema = z.object({
-    account_id: z.uuid('account_id must be a valid UUID'),
-    trading_plan_id: z.uuid('trading_plan_id must be a valid UUID'), // required — NOT NULL in the DB
-    symbol: z.string().trim().min(1).max(20).toUpperCase(),
-    direction: z.enum(['long', 'short']),
-    entry_price: z.number().positive('entry_price must be greater than 0'),
-    exit_price: z.number().positive().nullable().optional(),
-    stop_loss: z.number().positive().nullable().optional(),
-    lot_size: z.number().positive('lot_size must be greater than 0'),
-});
-
 export const updateTradeSchema = z.object({
     exit_price: z.number().positive().nullable().optional(),
     stop_loss: z.number().positive().nullable().optional(),
@@ -46,11 +35,13 @@ export const updateTradeSchema = z.object({
 }).strict();
 
 export const createNarrativeSummarySchema = z.object({
-    trade_id: z.uuid(),
+    trade_id: z.uuid().nullable().optional(),
+    trade_group_id: z.uuid().nullable().optional(),
     type: narrativeTypeEnum,
     audio_url: z.url().nullable().optional(),
     transcript_text: z.string().max(10000).nullable().optional(),
 });
+
 
 export const createTradingPlanSchema = z.object({
     name: z.string().trim().min(1, 'name is required').max(150),
@@ -134,3 +125,123 @@ export const updateAccountCredentialsSchema = z.object({
     platform_login: z.string().trim().max(100).nullable().optional(),
     password: z.string().min(1).max(500).nullable().optional(),
 }).strict();
+
+export const createTradeSchema = z
+    .object({
+        account_id: z.uuid('Invalid account selection'),
+        trading_plan_id: z.uuid('Invalid trading plan').nullable().optional(),
+        trade_group_id: z.uuid('Invalid trade group').nullable().optional(),
+        source: z.enum(['manual', 'mt5_sync']).optional().default('manual'),
+
+        symbol: z
+            .string()
+            .min(1, 'Symbol is required')
+            .max(15, 'Symbol is too long')
+            .transform((val) => val.trim().toUpperCase()),
+        direction: z.enum(['long', 'short'], {
+            message: 'Direction must be either long or short',
+        }),
+
+        opened_at: z.iso.datetime({ message: 'opened_at must be a valid ISO datetime' }),
+        closed_at: z.iso.datetime({ message: 'closed_at must be a valid ISO datetime' }).nullable().optional(),
+
+        entry_price: z
+            .number({ message: 'Entry price must be a number' })
+            .positive('Entry price must be greater than zero'),
+        exit_price: z
+            .number({ message: 'Exit price must be a number' })
+            .positive('Exit price must be greater than zero')
+            .nullable()
+            .optional(),
+
+        stop_loss: z
+            .number({ message: 'Stop loss must be a number' })
+            .positive('Stop loss must be greater than zero')
+            .nullable()
+            .optional(),
+        // ^ back to nullable/optional at the schema level — required only for
+        //   source: 'manual', enforced in the .refine() below.
+
+        lot_size: z
+            .number({ message: 'Lot size must be a number' })
+            .positive('Lot size must be greater than zero'),
+
+        pnl_amount: z
+            .number({ message: 'PnL amount must be a number' })
+            .nullable()
+            .optional(),
+
+        setup: z
+            .string()
+            .max(100, 'Setup name is too long')
+            .nullable()
+            .optional()
+            .transform((val) => (val ? val.trim() : null)),
+        entry_reflection: z
+            .string()
+            .max(2000, 'Entry reflection exceeds 2000 characters')
+            .nullable()
+            .optional()
+            .transform((val) => (val ? val.trim() : null)),
+        exit_reflection: z
+            .string()
+            .max(2000, 'Exit reflection exceeds 2000 characters')
+            .nullable()
+            .optional()
+            .transform((val) => (val ? val.trim() : null)),
+
+        entry_screenshot_url: z.url('entry_screenshot_url must be a valid URL').nullable().optional(),
+        exit_screenshot_url: z.url('exit_screenshot_url must be a valid URL').nullable().optional(),
+    })
+    .refine(
+        // NEW placement of the requirement — scoped to manual entry only
+        (data) => {
+            if (data.source === 'manual') return data.stop_loss != null;
+            return true;
+        },
+        { message: 'Stop Loss is required for manually logged trades', path: ['stop_loss'] }
+    )
+    .refine(
+        (data) => {
+            if (data.stop_loss == null) return true; // nothing to check if no stop was given
+            return data.stop_loss !== data.entry_price;
+        },
+        { message: 'Stop loss cannot be identical to entry price', path: ['stop_loss'] }
+    )
+    .refine(
+        (data) => {
+            if (data.stop_loss == null) return true;
+            if (data.direction === 'long') return data.stop_loss < data.entry_price;
+            return true;
+        },
+        { message: 'For long positions, Stop Loss must be below Entry Price', path: ['stop_loss'] }
+    )
+    .refine(
+        (data) => {
+            if (data.stop_loss == null) return true;
+            if (data.direction === 'short') return data.stop_loss > data.entry_price;
+            return true;
+        },
+        { message: 'For short positions, Stop Loss must be above Entry Price', path: ['stop_loss'] }
+    )
+    .refine(
+        (data) => {
+            if (!data.closed_at) return true;
+            return new Date(data.closed_at).getTime() >= new Date(data.opened_at).getTime();
+        },
+        { message: 'closed_at cannot be before opened_at', path: ['closed_at'] }
+    )
+    .refine(
+        (data) => {
+            const hasExit = data.exit_price != null;
+            const hasClosedAt = data.closed_at != null;
+            const hasPnl = data.pnl_amount != null;
+            return hasExit === hasClosedAt && hasClosedAt === hasPnl;
+        },
+        {
+            message: 'exit_price, closed_at, and pnl_amount must all be provided together, or all omitted for a still-open trade',
+            path: ['exit_price'],
+        }
+    );
+
+export type CreateTradeInput = z.infer<typeof createTradeSchema>;
